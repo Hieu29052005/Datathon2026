@@ -16,7 +16,6 @@ Dự án này là giải pháp dự báo Chuỗi thời gian (Time-Series Foreca
 
 ### 2. Mô hình hóa (Modeling & Experimentation)
 * **`forecasting.ipynb`**: Notebook thử nghiệm mô hình hóa nâng cao. Sử dụng **Optuna** để dò tìm siêu tham số (Hyperparameter Tuning) và xây dựng kiến trúc **Hybrid Stacking Ensemble** kết hợp Prophet cùng các mô hình Tree-based.
-* **`run_xgboost_forecasting.py`**: **Script chạy mô hình chính thức mang lại kết quả tốt nhất.**
   * **Chiến thuật dữ liệu:** Loại bỏ hoàn toàn dữ liệu trước `2021-10-01` để tránh "bóng ma" dữ liệu cũ và sự biến động do COVID-19, giúp mô hình bắt đúng Regime Shift của "bình thường mới".
   * **Kiến trúc Stacking:** Sử dụng Meta-Model (Prophet dự báo Macro Trend) $\rightarrow$ Base Models (XGBoost, LightGBM, CatBoost học phần dư Residuals) $\rightarrow$ Stacking Meta (Ridge Regression với `positive=True` làm trọng tài).
   * **Tối ưu MAE:** Sử dụng hàm mất mát L1 (Absolute Error / MAE) thay vì L2, loại bỏ hàm Logarit để tránh bẫy tỷ lệ MAPE, đánh thẳng vào mục tiêu Kaggle.
